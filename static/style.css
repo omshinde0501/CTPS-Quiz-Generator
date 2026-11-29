@@ -49,8 +49,8 @@ button, .print-button { border: 1px solid transparent; border-radius: 8px; paddi
 .reveal-button { background: var(--blue); color: white; padding: 9px 15px; }
 .reveal-button:hover { background: var(--blue-dark); }
 .card-answer { margin: 13px 0 0; padding: 13px 15px; border-radius: 8px; background: #f7f2ff; color: #51456a; }
-footer { text-align: center; padding: 19px; background: #fff; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
-footer span { margin-left: 8px; }
+footer { width: 100%;box-sizing: border-box; text-align: center; padding: 19px; background: #fff; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px;}
+footer span { margin-left: 8px;}
 @media (max-width: 600px) {
     header { padding: 24px 13px; } header h1 { font-size: 22px; }
     .brand-mark { width: 45px; height: 45px; }
