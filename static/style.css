@@ -1,6 +1,6 @@
 * { box-sizing: border-box; }
 :root {
-    --page: #f6f2ff; --surface: #fff; --text: #29233b; --muted: #766f89;
+    --page: #eae3f5; --surface: #fff; --text: #29233b; --muted: #766f89;
     --border: #e5def2; --blue: #7452b5; --blue-dark: #56358f;
     --soft: #f0eaff; --success: #24734c; --success-bg: #eaf7ef;
     --danger: #b43c36; --danger-bg: #fff0ef;
