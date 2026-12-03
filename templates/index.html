@@ -1,19 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QuizAstra</title>
+    <title>QuizAstra – AI Quiz Generator</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <header>
         <div class="brand-box">
-            <span class="brand-mark">Q</span>
+            <span class="brand-mark">✦</span>
             <div>
-                <h1>QuizAstra</h1>
-                <p>Turn your study notes into practice material</p>
+                <h1>Quiz<span>Astra</span></h1>
+                <p>AI-powered MCQs &amp; flashcards from your own study notes</p>
             </div>
         </div>
     </header>
@@ -52,7 +51,7 @@
                 <p class="quality-note">{{ results.questions|length }} questions generated. Correct answers are revealed when you select an option.</p>
                 {% for q in results.questions %}
                 {% set q_index = loop.index0 %}
-                <article class="question-card">
+                <article class="question-card" id="q{{ q_index }}">
                     <h3><span class="question-number">{{ loop.index }}</span>{{ q.question }}</h3>
                     <div class="options">
                         {% for option in q.options %}
@@ -71,7 +70,7 @@
             {% else %}
                 <p class="quality-note">Think of the meaning first, then reveal the answer.</p>
                 {% for card in results.cards %}
-                <article class="flashcard">
+                <article class="flashcard" id="c{{ loop.index0 }}">
                     <span class="card-label">FLASHCARD {{ loop.index }}</span>
                     <h3>{{ card.front }}</h3>
                     <form method="post" action="{{ url_for('reveal', index=loop.index0) }}">
@@ -83,9 +82,7 @@
             {% endif %}
         </section>
         {% endif %}
-    </main><footer>
-    Quiz Generator
-    <span>Rule-based system · AI API: Cloudflare & Grok AI</span>
-</footer>
+    </main>
+    <footer>QuizAstra <span>Powered by Cloudflare Workers AI + Groq</span></footer>
 </body>
 </html>
