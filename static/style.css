@@ -6,11 +6,15 @@
     --danger: #b43c36; --danger-bg: #fff0ef;
 }
 body { margin: 0; font-family: Arial, sans-serif;background: linear-gradient(135deg, #f1f5ff, #f5f0ff); color: var(--text); line-height: 1.6; }
-header { padding: 30px 18px; background: linear-gradient(120deg, #39245f, #7654b8); box-shadow: 0 4px 16px #39245f22; }
-.brand-box { max-width: 900px; margin: auto; display: flex; align-items: center; justify-content: center; gap: 15px; color: white; }
-.brand-mark { width: 54px; height: 54px; display: grid; place-items: center; border: 1px solid #ffffff77; border-radius: 15px; background: #ffffff20; font-size: 29px; font-weight: 700; }
-header h1 { margin: 0; font-size: 29px; letter-spacing: -.5px; }
-header p { margin: 3px 0 0; color: #e9ddff; font-size: 14px; }
+header { position: relative; overflow: hidden; padding: 38px 18px; background: linear-gradient(120deg, #2a1a4d, #5b3fa0 55%, #8a63d2); box-shadow: 0 4px 16px #39245f33; }
+header::before, header::after { content: ""; position: absolute; border-radius: 50%; background: #ffffff12; }
+header::before { width: 220px; height: 220px; top: -90px; left: -60px; }
+header::after { width: 160px; height: 160px; bottom: -80px; right: 8%; }
+.brand-box { position: relative; z-index: 1; max-width: 900px; margin: auto; display: flex; align-items: center; justify-content: center; gap: 16px; color: white; }
+.brand-mark { width: 62px; height: 62px; display: grid; place-items: center; border-radius: 18px; background: linear-gradient(135deg, #ffd9a8, #ff9fb2); color: #4a2a7a; font-size: 32px; box-shadow: 0 6px 16px #0000003a; }
+header h1 { margin: 0; font-size: 38px; font-weight: 800; letter-spacing: -1px; }
+header h1 span { color: #ffc9a8; }
+header p { margin: 2px 0 0; color: #e9ddff; font-size: 14px; }
 main { width: 90%; max-width: 880px; margin: 34px auto 48px; }
 .upload-box, .question-card, .flashcard { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 25px; margin-bottom: 18px; box-shadow: 0 5px 18px #39245f10; }
 .upload-box { border-top: 4px solid var(--blue); text-align: center; }
@@ -52,8 +56,8 @@ button, .print-button { border: 1px solid transparent; border-radius: 8px; paddi
 footer { width: 100%;box-sizing: border-box; text-align: center; padding: 19px; background: #fff; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px;}
 footer span { margin-left: 8px;}
 @media (max-width: 600px) {
-    header { padding: 24px 13px; } header h1 { font-size: 22px; }
-    .brand-mark { width: 45px; height: 45px; }
+    header { padding: 26px 13px; } header h1 { font-size: 28px; }
+    .brand-mark { width: 48px; height: 48px; font-size: 24px; }
     main { width: 93%; margin: 23px auto 32px; }
     .upload-box, .question-card, .flashcard { padding: 18px; }
     .actions { flex-direction: column; } .actions button { width: 100%; }
