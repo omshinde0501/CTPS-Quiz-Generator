@@ -631,7 +631,8 @@ def answer():
             questions[index]["checked"] = True
             RESULTS_STORE[session.get("data_id")]["results"] = data
 
-    return redirect(url_for("home"))
+    # Return to the same question so the page does not jump to the top.
+    return redirect(url_for("home", _anchor=f"q{index}"))
 
 
 @app.route("/reveal/<int:index>", methods=["POST"])
@@ -644,7 +645,8 @@ def reveal(index):
         cards[index]["shown"] = not cards[index].get("shown", False)
         RESULTS_STORE[session.get("data_id")]["results"] = data
 
-    return redirect(url_for("home"))
+    # Return to the same flashcard so the page does not jump to the top.
+    return redirect(url_for("home", _anchor=f"c{index}"))
 
 
 # -----------------------------------------------------------------------------
@@ -679,7 +681,7 @@ def download_pdf():
         spaceAfter=14
     )
     body_style = styles["BodyText"]
-    story = [Paragraph("CTPS Quiz Generator", title_style), Spacer(1, 5)]
+    story = [Paragraph("QuizAstra", title_style), Spacer(1, 5)]
 
     if mode == "mcq":
         for number, question in enumerate(data.get("questions", []), 1):
@@ -710,7 +712,7 @@ def download_pdf():
     return send_file(
         buffer,
         as_attachment=True,
-        download_name="CTPS_Practice_Material.pdf",
+        download_name="QuizAstra_Practice_Material.pdf",
         mimetype="application/pdf"
     )
 
